@@ -48,3 +48,11 @@ df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
 
 print("\nUpdated Data Types:")
 print(df.dtypes)
+
+# Exercise 5: Check duplicates
+
+print("\nDuplicate Rows:", df.duplicated().sum())
+
+df = df.drop_duplicates()
+
+print("Shape After Removing Duplicates:", df.shape)
