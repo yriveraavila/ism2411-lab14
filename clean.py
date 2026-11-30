@@ -56,3 +56,28 @@ print("\nDuplicate Rows:", df.duplicated().sum())
 df = df.drop_duplicates()
 
 print("Shape After Removing Duplicates:", df.shape)
+
+# Exercise 6: Describe the cleaned data
+
+print("\nDescriptive Statistics:")
+print(df.describe())
+
+print("\nRows with quantity_sold = 9999:", (df["quantity_sold"] == 9999).sum())
+
+df = df[df["quantity_sold"] != 9999]
+
+print("\nShape After Removing Placeholder Values:", df.shape)
+
+# Exercise 7: Save cleaned data
+
+df.to_csv("data/cleaned_sales.csv", index=False)
+
+print("\nChecking saved file:")
+df_check = pd.read_csv("data/cleaned_sales.csv")
+
+df_check.info()
+
+print("\nChecking data types with parsed dates:")
+df_check = pd.read_csv("data/cleaned_sales.csv", parse_dates=["order_date"])
+
+df_check.info()
