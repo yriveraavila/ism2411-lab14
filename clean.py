@@ -9,3 +9,10 @@ df.info()
 
 print("\nMissing Values:")
 print(df.isnull().sum())
+
+# Exercise 2: Standardize column names
+
+df.columns = df.columns.str.lower().str.replace(" ", "_")
+
+print("\nStandardized Column Names:")
+print(df.columns.tolist())
