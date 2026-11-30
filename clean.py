@@ -31,3 +31,20 @@ print("Shape After Cleaning:", df.shape)
 
 print("\nMissing Values After Cleaning:")
 print(df.isnull().sum())
+
+# Exercise 4: Fix data types
+
+df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
+
+print("\nDates converted to NaT:", df["order_date"].isna().sum())
+
+df["unit_price"] = df["unit_price"].str.replace("$", "", regex=False)
+df["unit_price"] = df["unit_price"].str.replace(",", "", regex=False)
+df["unit_price"] = df["unit_price"].astype(float)
+
+df["quantity_sold"] = df["quantity_sold"].astype(int)
+
+df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
+
+print("\nUpdated Data Types:")
+print(df.dtypes)
